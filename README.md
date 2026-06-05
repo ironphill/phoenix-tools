@@ -14,7 +14,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 ```
 mkdir build
 cd build
-cmake .. -G "Visual Studio 16 2019" -A x64
+cmake .. -G "Visual Studio 16 2019" -A x64 -DCMAKE_PREFIX_PATH="C:/Program Files/googletest"
 cmake --build . --config Release
 ```
 
