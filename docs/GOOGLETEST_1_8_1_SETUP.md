@@ -1,6 +1,4 @@
-# phoenix-mw
-
-## GoogleTest 1.8.1 Installation
+## GoogleTest 1.8.1 Installation (Windows)
 
 ### Prerequisites
 
@@ -22,9 +20,7 @@ cd build
 ### Configure the Project
 
 ```bat
-cmake .. -G "Visual Studio 16 2019" -A x64 ^
-  -Dgtest_force_shared_crt=ON ^
-  -DCMAKE_INSTALL_PREFIX=C:\projects\third_party\googletest\install
+cmake .. -G "Visual Studio 16 2019" -A x64 -Dgtest_force_shared_crt=ON -DCMAKE_INSTALL_PREFIX=%CD%\install
 ```
 
 #### Explanation
