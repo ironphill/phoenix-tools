@@ -1,11 +1,27 @@
-# Phoenix Tools Library
+# Phoenix Tools Libraries
 
 Phoenix Tools is a repository of reusable software development tools, utilities, and infrastructure components for C++ projects.
+
+## Libraries
+
+### `riff_core`
+
+- A small reusable C++ core library.
+- Provides generic utility components:
+  - `riff::VariantDB<KeyT, ValueT>`: a variant-backed associative container supporting typed storage, safe access, and runtime visitation.
+  - `riff::create_pipeline` / `riff::run_pipeline`: a simple pipeline/filter framework for applying a sequence of operations to data objects.
+- Designed for easy integration into C++ projects that need lightweight data-flow and variant storage building blocks.
+
+### `scopetrace`
+
+- A lightweight C++ static library for scope-based tracing and instrumentation.
+- Lets you mark execution scopes and measurement points with minimal overhead.
+- Focused on simplicity, low runtime cost, and easy integration into existing C++ code.
 
 ## Local Development Environment (Windows)
 ### Dependencies
 
-#### Visual Studio 2018
+#### Visual Studio 2019
 
 * Visual Studio 2019 with the **Desktop development with C++** workload installed
 * CMake installed and available in `PATH`
@@ -19,7 +35,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 
 ## Configure and Build
 
-Make folder build if not present 
+Create the `build` directory if it does not already exist:
 
 ```
 mkdir build
