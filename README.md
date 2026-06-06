@@ -33,7 +33,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 - [GoogleTest 1.8.1 Setup (Windows)](doc/GOOGLETEST_1_8_1_LOCAL_MACHINE_SETUP_WIN.md)
 
 
-## Configure and Build
+### Configure and Build
 
 Create the `build` directory if it does not already exist:
 
