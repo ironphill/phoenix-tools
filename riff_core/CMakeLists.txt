@@ -61,3 +61,5 @@ install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/riff_coreConfigVersion.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riff_core
 )
+
+add_subdirectory(tests)
