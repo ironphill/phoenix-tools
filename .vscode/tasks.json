@@ -30,7 +30,7 @@
     {
       "label": "Build Phoenix Tools",
       "type": "shell",
-      "command": "cmd /c cmake -S . -B build -G \"Visual Studio 16 2019\" -A x64 -DCMAKE_PREFIX_PATH=\"C:/Program Files/googletest\" && cmake --build build --config Release",
+      "command": "cmd /c cmake -S . -B build -G \"Visual Studio 16 2019\" -A x64 -DCMAKE_PREFIX_PATH=\"C:/Program Files/googletest\" -DCMAKE_INSTALL_PREFIX=\"${workspaceFolder}/build/install\" && cmake --build build --config Release && cmake --install build --config Release",
       "problemMatcher": [],
       "group": {
         "kind": "build",
