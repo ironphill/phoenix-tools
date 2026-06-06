@@ -1,11 +1,5 @@
 ## GoogleTest 1.8.1 Installation (Windows)
 
-### Prerequisites
-
-* Visual Studio 2019 with the **Desktop development with C++** workload installed
-* CMake installed and available in `PATH`
-* Git installed and available in `PATH`
-
 ### Get GoogleTest
 
 ```bat
