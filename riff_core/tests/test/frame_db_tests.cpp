@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Felix Tsipis
+// SPDX-License-Identifier: MIT
+
 #include <iostream>
 
 #include <gtest/gtest.h>

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Felix Tsipis
+// SPDX-License-Identifier: MIT
+
 #include <gtest/gtest.h>
 
 TEST(HelloWorldTest, BasicAssertion)
