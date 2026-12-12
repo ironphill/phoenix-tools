@@ -114,11 +114,11 @@ std::vector<std::unique_ptr<Filter<D>>> create_pipeline(Fs&&... args)
  * @param n Data object passed by reference to each filter.
  */
 template <typename D>
-void run_pipeline(const std::vector<std::unique_ptr<Filter<D>>>& pipeline, D& n)
+void run_pipeline(const std::vector<std::unique_ptr<Filter<D>>>& pipeline, D& d)
 {
     for (const auto& f : pipeline)
     {
-        f->apply(n);
+        f->apply(d);
     }
 }
 } // namespace riff
