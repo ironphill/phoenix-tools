@@ -8,6 +8,27 @@
 #include <riffcore/variant_db.h>
 ```
 
+## Advantages and use cases
+
+`VariantDB` combines fast key lookup with a restricted set of value types. It is useful when a collection must store heterogeneous values while preventing values outside the declared `std::variant` alternatives.
+
+Advantages include:
+
+- **Heterogeneous typed storage:** A key can represent different kinds of data, such as an image, file path, numeric setting, or boolean flag.
+- **Safe typed access:** `get_if<T>()` checks both key presence and active variant type before returning a pointer.
+- **Runtime dispatch:** `visit()` handles each alternative in a single call instead of manually testing every type.
+- **Controlled replacement:** `insert_or_assign<T>()` can replace both the value and its concrete variant type.
+- **Simple insertion rules:** `try_emplace<T>()` inserts only when the key is absent and reports whether insertion occurred.
+
+Common use cases include:
+
+- Image metadata, where keys may hold dimensions, formats, brightness values, or file paths.
+- Application configuration, where settings have different scalar or structured types.
+- Pipeline intermediates, where named stages may produce results of several supported types.
+- Plugin or format registries that associate names with a fixed set of supported implementations or values.
+
+For a collection where every value has the same type, `std::unordered_map<KeyT, ValueT>` is generally simpler and should be preferred. `VariantDB` is most valuable when heterogeneous values are explicitly intended and compile-time variant alternatives provide the needed type coverage.
+
 ## Function reference
 
 | Function | Return type | Description |

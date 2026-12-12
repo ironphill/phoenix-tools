@@ -35,7 +35,7 @@ private:
 };
 
 template <typename D, typename F>
-std::unique_ptr<Filter<D>> createFilter(F f)
+std::unique_ptr<Filter<D>> create_filter(F f)
 {
     using filter_t = std::decay_t<F>;
     return std::make_unique<FilterAdapter<D, filter_t>>(std::forward<F>(f));
@@ -46,7 +46,7 @@ std::vector<std::unique_ptr<Filter<D>>> create_pipeline(Fs&&... args)
 {
     std::vector<std::unique_ptr<Filter<D>>> pipeline;
     pipeline.reserve(sizeof...(Fs));
-    (pipeline.emplace_back(createFilter<D>(std::forward<Fs>(args))), ...);
+    (pipeline.emplace_back(create_filter<D>(std::forward<Fs>(args))), ...);
     return pipeline;
 }
 
