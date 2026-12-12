@@ -11,7 +11,7 @@
 TEST(VariantDBTest, TryEmplace_InsertNew)
 {
     using key_t = std::string;
-    //using value_t = std::variant<riff::img::Image, std::string, int, double, bool>;
+    // using value_t = std::variant<riff::img::Image, std::string, int, double, bool>;
     using value_t = std::variant<std::string, int, double, bool>;
 
     riff::VariantDB<key_t, value_t> db;
@@ -63,7 +63,7 @@ TEST(VariantDBTest, TryEmplace_NoOverwrite)
 TEST(VariantDBTest, InsertOrAssign_Overwrite)
 {
     using key_t = std::string;
-    //using value_t = std::variant<riff::img::Image, std::string, int, double, bool>;
+    // using value_t = std::variant<riff::img::Image, std::string, int, double, bool>;
     using value_t = std::variant<std::string, int, double, bool>;
 
     riff::VariantDB<key_t, value_t> db;
@@ -100,7 +100,7 @@ TEST(VariantDBTest, MultipleTypes)
 TEST(VariantDBTest, VisitWorks)
 {
     using key_t = std::string;
-    //using value_t = std::variant<riff::img::Image, std::string, int, double, bool>;
+    // using value_t = std::variant<riff::img::Image, std::string, int, double, bool>;
     using value_t = std::variant<std::string, int, double, bool>;
 
     riff::VariantDB<key_t, value_t> db;
