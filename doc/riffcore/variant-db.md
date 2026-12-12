@@ -8,6 +8,23 @@
 #include <riffcore/variant_db.h>
 ```
 
+## C++ version support
+
+`VariantDB` requires **C++17** or later. It uses standard library features introduced in C++17, including:
+
+- `std::variant`
+- `std::visit()`
+- `std::get_if()`
+- Structured bindings
+- `if` initializers
+
+Configure a C++17-compatible compiler or enable C++17 in the consuming target:
+
+```cmake
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+```
+
 ## Advantages and use cases
 
 `VariantDB` combines fast key lookup with a restricted set of value types. It is useful when a collection must store heterogeneous values while preventing values outside the declared `std::variant` alternatives.

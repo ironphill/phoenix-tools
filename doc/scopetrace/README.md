@@ -10,6 +10,23 @@ Include the public API with:
 #include <scopetrace/scopetrace.h>
 ```
 
+## C++ version support
+
+`scopetrace` requires **C++17** or later. Its public and implementation code use C++17-compatible standard library types and language features, including:
+
+- `std::chrono::steady_clock`
+- `std::array`
+- `std::string`
+- `std::chrono::duration` and duration literals
+- Deleted and defaulted special member functions
+
+Configure C++17 in the consuming CMake target:
+
+```cmake
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+```
+
 ## Usage
 
 Place `SCOPE_PERFORMANCE(name)` at the start of a scope. The macro registers and measures that scope, then updates `sct::performance_summary` when the scope ends.
