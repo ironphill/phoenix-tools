@@ -6,6 +6,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 
 ### `riffcore`
 
+- [Documentation](doc/riffcore/README.md)
 - A small reusable C++ core library.
 - Provides generic utility components:
   - `riff::VariantDB<KeyT, ValueT>`: a variant-backed associative container supporting typed storage, safe access, and runtime visitation.
@@ -14,6 +15,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 
 ### `scopetrace`
 
+- [Documentation](doc/scopetrace/README.md)
 - A lightweight C++ static library for scope-based tracing and instrumentation.
 - Lets you mark execution scopes and measurement points with minimal overhead.
 - Focused on simplicity, low runtime cost, and easy integration into existing C++ code.
@@ -30,7 +32,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 
 #### Google Test Library
 
-- [GoogleTest 1.8.1 Setup (Windows)](doc/GOOGLETEST_1_8_1_LOCAL_MACHINE_SETUP_WIN.md)
+- [GoogleTest 1.8.1 Setup (Windows)](doc/googletests/GOOGLETEST_1_8_1_LOCAL_MACHINE_SETUP_WIN.md)
 
 
 ### Configure and Build
