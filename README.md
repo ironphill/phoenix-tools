@@ -7,8 +7,6 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 ### `riffcore`
 
 - [Documentation](doc/riffcore/README.md)
-- [VariantDB documentation](doc/riffcore/variant-db.md)
-- [Pipeline documentation](doc/riffcore/pipeline.md)
 - A small reusable C++ core library.
 - Provides generic utility components:
   - `riff::VariantDB<KeyT, ValueT>`: a variant-backed associative container supporting typed storage, safe access, and runtime visitation.
