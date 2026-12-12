@@ -1,0 +1,4 @@
+@PACKAGE_INIT@
+
+# Ensure targets file is available
+include("${CMAKE_CURRENT_LIST_DIR}/riffcoreTargets.cmake")
