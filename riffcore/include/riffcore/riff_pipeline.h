@@ -5,6 +5,7 @@
 
 #include <vector>
 #include <memory>
+#include <type_traits>
 
 namespace riff
 {
@@ -19,9 +20,9 @@ class Filter
 public:
     /**
      * @brief Applies the filter transformation to a data object.
-     * @param n Data object to modify.
+     * @param d Data object to modify.
      */
-    virtual void apply(D& n) = 0;
+    virtual void apply(D& d) = 0;
 
     /** @brief Destroys the filter. */
     virtual ~Filter() = default;
@@ -46,9 +47,25 @@ public:
         : _filter(std::forward<U>(filter))
     {
     }
+
+    /** @brief Copy-constructs the adapter. */
+    FilterAdapter(const FilterAdapter&) = default;
+
+    /** @brief Copy-assigns the adapter. @return Reference to this object. */
+    FilterAdapter& operator=(const FilterAdapter&) = default;
+
+    /** @brief Move-constructs the adapter. */
+    FilterAdapter(FilterAdapter&&) noexcept(std::is_nothrow_move_constructible_v<T>) = default;
+
+    /** @brief Move-assigns the adapter. @return Reference to this object. */
+    FilterAdapter& operator=(FilterAdapter&&) noexcept(std::is_nothrow_move_assignable_v<T>) = default;
+
+    /** @brief Destroys the adapter. */
+    ~FilterAdapter() override = default;
+
     /**
      * @brief Applies the stored concrete filter to a data object.
-     * @param n Data object passed to the concrete filter.
+     * @param d Data object passed to the concrete filter.
      */
     virtual void apply(D& n)
     {
