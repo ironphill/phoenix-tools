@@ -15,9 +15,10 @@ test/pipeline_string_tests.cpp
 )
 
 find_package(GTest REQUIRED)
+include(GoogleTest)
 
 add_executable(riffcore_tests ${Sources})
 
 target_link_libraries(riffcore_tests GTest::GTest GTest::Main riffcore)
 
-add_test(NAME riffcore_tests COMMAND riffcore_tests)
+gtest_discover_tests(riffcore_tests)
