@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.14)
 
-set(This riff_core)
+set(This riffcore)
 
 project(${This} VERSION 1.0.0 LANGUAGES CXX)
 
@@ -23,7 +23,7 @@ include(CMakePackageConfigHelpers)
 
 # install library
 install(TARGETS ${This}
-    EXPORT riff_coreTargets
+    EXPORT riffcoreTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -35,31 +35,31 @@ install(DIRECTORY include/
 )
 
 # export targets
-install(EXPORT riff_coreTargets
-    FILE riff_coreTargets.cmake
-    NAMESPACE riff_core::
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riff_core
+install(EXPORT riffcoreTargets
+    FILE riffcoreTargets.cmake
+    NAMESPACE riffcore::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riffcore
 )
 
 # create Config.cmake
 configure_package_config_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/riff_coreConfig.cmake.in
-    ${CMAKE_CURRENT_BINARY_DIR}/riff_coreConfig.cmake
-    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riff_core
+    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/riffcoreConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/riffcoreConfig.cmake
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riffcore
 )
 
 # create ConfigVersion.cmake
 write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/riff_coreConfigVersion.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/riffcoreConfigVersion.cmake
     VERSION ${PROJECT_VERSION}
     COMPATIBILITY SameMajorVersion
 )
 
 # install config files
 install(FILES
-    ${CMAKE_CURRENT_BINARY_DIR}/riff_coreConfig.cmake
-    ${CMAKE_CURRENT_BINARY_DIR}/riff_coreConfigVersion.cmake
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riff_core
+    ${CMAKE_CURRENT_BINARY_DIR}/riffcoreConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/riffcoreConfigVersion.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/riffcore
 )
 
 add_subdirectory(tests)

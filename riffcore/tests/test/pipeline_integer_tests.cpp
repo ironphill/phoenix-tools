@@ -5,8 +5,8 @@
 
 #include <gtest/gtest.h>
 
-#include <riff_core/variant_db.h>
-#include <riff_core/riff_pipeline.h>
+#include <riffcore/variant_db.h>
+#include <riffcore/riff_pipeline.h>
 
 namespace
 {

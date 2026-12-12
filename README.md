@@ -4,7 +4,7 @@ Phoenix Tools is a repository of reusable software development tools, utilities,
 
 ## Libraries
 
-### `riff_core`
+### `riffcore`
 
 - A small reusable C++ core library.
 - Provides generic utility components:
