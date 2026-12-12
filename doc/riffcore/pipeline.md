@@ -120,9 +120,27 @@ int main()
 
 The filters execute in this order:
 
-1. Clamp pixels to a minimum value.
-2. Increase brightness.
-3. Apply gamma correction.
+1. `ClampPixels(64)` prevents every pixel from falling below 64.
+2. `AdjustBrightness(20)` adds 20 to each pixel and clamps the result to the valid byte range from 0 through 255.
+3. `ApplyGamma(2.2)` converts each pixel to normalized floating-point intensity, applies gamma correction, and converts it back to an 8-bit value.
+
+### Example walkthrough
+
+The example creates a $2 \times 2$ `Image` with a width of 2 pixels, a height of 2 pixels, and a four-byte pixel buffer:
+
+```text
+[100, 120, 180, 220]
+```
+
+`create_pipeline<Image>()` stores the three filters in declaration order. `run_pipeline()` passes the original `image` object to every filter, so each stage modifies the same `_pixels` buffer.
+
+The pipeline performs these operations:
+
+- `ClampPixels` leaves all four initial values unchanged because each value is already at least 64.
+- `AdjustBrightness` produces `[120, 140, 200, 240]` by adding 20 to every sample.
+- `ApplyGamma` transforms the brightness-adjusted samples into corrected 8-bit values using $value = (value / 255)^{1 / 2.2} \times 255$.
+
+The pipeline can replace one filter or add another filter without changing `Image` or the pipeline runner. Filters are independent and receive `Image&`, while `run_pipeline()` controls the order and ownership of the complete sequence.
 
 ## CMake integration
 

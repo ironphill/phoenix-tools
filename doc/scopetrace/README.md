@@ -33,7 +33,29 @@ int main()
 }
 ```
 
-The macro expands to a named `sct::ScopePoint` and registers the scope name in `sct::ScopePointsNames`. By default, timing values are measured in milliseconds or microseconds according to the `ScopePoint` implementation used by the application.
+The macro expands to a named `sct::ScopePoint` and registers the scope name in `sct::ScopePointsNames`. Timing values are captured with `std::chrono::steady_clock`, which is suitable for elapsed-time measurements because it is monotonic and is not affected by wall-clock changes.
+
+## Example walkthrough
+
+The example measures a repeated `sleep_for` operation 100 times:
+
+1. `SCOPE_PERFORMANCE(RecordLatency)` expands into a static scope ID, a scope-name registration, and an `sct::ScopePoint` object.
+2. Creating the `ScopePoint` records the start time with `std::chrono::steady_clock::now()`.
+3. `std::this_thread::sleep_for(std::chrono::milliseconds{1})` keeps the measured scope active for approximately one millisecond.
+4. At the end of each loop iteration, the `ScopePoint` destructor records the elapsed time and passes it to `sct::performance_summary`.
+5. `sct::performance_summary.to_string()` formats the samples for the named scope as average, minimum, and maximum values.
+
+The library therefore samples scope lifetime rather than manually invoking separate start and stop methods. Each loop iteration creates and destroys the same named scope, allowing the summary to accumulate repeated measurements.
+
+The following lifecycle applies to every scope measurement:
+
+```text
+scope entry -> steady-clock start -> work executes -> scope exit -> elapsed-time update
+```
+
+The exact displayed units depend on the conversion performed by the application or test code. In the example, the measured work is in milliseconds because the scope contains a one-millisecond sleep.
+
+For more detailed measurements, keep the macro inside the narrowest scope that contains the work to measure. The macro should not be placed around unrelated setup or repeated control flow that is not intended to contribute to the measured duration.
 
 ## Supported operations
 
