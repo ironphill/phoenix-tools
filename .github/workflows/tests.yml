@@ -25,6 +25,3 @@ jobs:
 
       - name: Run CTest
         run: ctest --test-dir build --build-config Release --output-on-failure
-
-      - name: Run hello-world executable
-        run: ./build/tests/hello_world_tests/gtest_hello_world

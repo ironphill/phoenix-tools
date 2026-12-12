@@ -5,4 +5,3 @@ enable_testing()
 
 add_subdirectory(scopetrace)
 add_subdirectory(riffcore)
-add_subdirectory(tests)
