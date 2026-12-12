@@ -20,71 +20,80 @@ A filter is a class or function object that provides `apply(D&)`, where `D` is t
 
 struct Image
 {
-    std::vector<std::uint8_t> pixels;
+    Image(int width, int height)
+        : _width(width)
+        , _height(height)
+        , _pixels(static_cast<std::size_t>(width) * static_cast<std::size_t>(height))
+    {
+    }
+
+    int _width;
+    int _height;
+    std::vector<std::uint8_t> _pixels;
 };
 
 class ClampPixels
 {
 public:
     explicit ClampPixels(std::uint8_t minimum)
-        : minimum(minimum)
+        : _minimum(minimum)
     {
     }
 
     void apply(Image& image)
     {
-        for (std::uint8_t& pixel : image.pixels)
+        for (std::uint8_t& pixel : image._pixels)
         {
-            pixel = std::max(pixel, minimum);
+            pixel = std::max(pixel, _minimum);
         }
     }
 
 private:
-    std::uint8_t minimum;
+    std::uint8_t _minimum;
 };
 
 class AdjustBrightness
 {
 public:
     explicit AdjustBrightness(int amount)
-        : amount(amount)
+        : _amount(amount)
     {
     }
 
     void apply(Image& image)
     {
-        for (std::uint8_t& pixel : image.pixels)
+        for (std::uint8_t& pixel : image._pixels)
         {
             pixel = static_cast<std::uint8_t>(
-                std::clamp(static_cast<int>(pixel) + amount, 0, 255));
+                std::clamp(static_cast<int>(pixel) + _amount, 0, 255));
         }
     }
 
 private:
-    int amount;
+    int _amount;
 };
 
 class ApplyGamma
 {
 public:
     explicit ApplyGamma(double gamma)
-        : gamma(gamma)
+        : _gamma(gamma)
     {
     }
 
     void apply(Image& image)
     {
-        for (std::uint8_t& pixel : image.pixels)
+        for (std::uint8_t& pixel : image._pixels)
         {
             const double normalized = pixel / 255.0;
-            const double corrected = std::pow(normalized, 1.0 / gamma);
+            const double corrected = std::pow(normalized, 1.0 / _gamma);
             pixel = static_cast<std::uint8_t>(
                 std::clamp(corrected * 255.0, 0.0, 255.0));
         }
     }
 
 private:
-    double gamma;
+    double _gamma;
 };
 ```
 
@@ -97,7 +106,8 @@ private:
 
 int main()
 {
-    Image image{{100, 120, 180, 220}};
+    Image image{2, 2};
+    image._pixels = {100, 120, 180, 220};
 
     auto pipeline = riff::create_pipeline<Image>(
         ClampPixels(64),
